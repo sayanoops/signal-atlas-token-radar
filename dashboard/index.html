@@ -1,16 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Signal Atlas — Token launch radar</title>
-<link rel="stylesheet" href="app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Signal Atlas · Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to radar board</a>
-<div id="app" aria-live="polite"></div>
-<script src="../data.js"></script>
-<script src="app.js"></script>
+  <a class="skip" href="#workspace">Skip to research workspace</a>
+  <header class="mast">
+    <a class="brand" href="#radar"><span class="brand-mark" aria-hidden="true"></span> Signal Atlas</a>
+    <nav id="nav" aria-label="Workspace"></nav>
+    <span id="snapshot" class="snapshot"></span>
+  </header>
+  <main id="workspace"></main>
+  <dialog id="protocol" aria-labelledby="protocol-title"></dialog>
+  <noscript>Enable JavaScript to open the offline research workspace.</noscript>
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+  <script src="charts.js"></script>
 </body>
 </html>

@@ -4,13 +4,15 @@
 [![rank](https://make.fun/badge/token-radar-01/sayanoops/signal-atlas-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 [![reward](https://make.fun/badge/token-radar-01/sayanoops/signal-atlas-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
-An offline research dashboard for the sealed DefiLlama protocol snapshot. It covers all 40 watchlist protocols and 138 eligible smaller ones, ranks them by conditional implied value, shows observed traded peers separately, and gives every ranked protocol a research plan with time and cost considerations.
+An offline research workspace for the sealed DefiLlama snapshot. The ranked radar covers the house watchlist and other candidates with no recorded token. The universe view classifies every snapshot row and explains why it was ranked, set aside or associated with an existing token.
 
-The value model blends each category's median traded market-cap-to-TVL ratio with the snapshot's global median. It shrinks small peer samples toward the global value, then adjusts for seven-day TVL change and observed age. Its inputs, peer counts, confidence label and result are visible in each detail view. “No token recorded” describes this snapshot, not a prediction of launch or rewards.
+Open **Model evidence** to see the priced peer sample, the previous model and flat multiple benchmarks, outcomes on grouped older peers and a newer-listing holdout, and the largest valuation misses. The detail view explains each price, its residual band, and its rank under alternative fits that beat the flat benchmark on both tests. The wider residual band is reported alongside the previous band so readers can see the cost of improved coverage. Token record rates describe the snapshot's peer cohorts.
 
-Each farm plan is generated from the protocol category and first listed chain, with five steps covering verification, category-specific interaction, a follow-up, and a review of token rights. The snapshot does not contain app links, eligibility rules, fee schedules or tokenholder rights, so plans ask readers to verify them in official sources before taking action.
+Adjust the farm assumptions to see modeled fees, time, cash hurdle, break-even wallet share and low/base/high outcomes. These are planning scenarios. Gas, route and minimum capital assumptions are editable or disclosed. Token distribution, wallet allocation and eligibility need separate verification.
 
-Research basis: [DefiLlama defines TVL as deposited assets](https://docs.llama.fi/analysts/data-definitions) and [separately tracks governance, economic and ownership rights](https://docs.llama.fi/list-your-project/token-rights). TVL alone is therefore an imperfect token valuation proxy; the model presents a conditional estimate and shows its peer count.
+Research basis: [DefiLlama data definitions](https://docs.llama.fi/analysts/data-definitions) and [token rights taxonomy](https://docs.llama.fi/list-your-project/token-rights).
+
+Open **Market map** to explore the filtered rankings as a scatter plot. Switch between conditional value and net after time, then select a point or use the protocol picker. Protocol details include a wallet-share slider, and pinned comparisons plot the valuation ranges on a shared scale. Chart animation respects the browser’s reduced-motion setting.
 
 ## Run it
 

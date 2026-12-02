@@ -50,6 +50,32 @@ export function auditRadar(snapshot: Snapshot, board: BoardRow[], radar: RadarDa
       throw new Error(`Invalid farm step at ${row.slug}`);
     }
   }
+  const ledgerSlugs = new Set(radar.ledger.map(row => row.slug));
+  if (radar.ledger.length !== source.size || ledgerSlugs.size !== source.size ||
+      [...source.keys()].some(slug => !ledgerSlugs.has(slug))) {
+    throw new Error('The universe ledger does not account for each source row once');
+  }
+  if (Object.values(radar.counts).reduce((total, count) => total + count, 0) !== source.size ||
+      radar.counts.Ranked !== board.length) {
+    throw new Error('The universe totals do not reconcile');
+  }
+  for (const row of board) {
+    if (!(row.price.low <= row.implied_value_usd && row.implied_value_usd <= row.price.high) ||
+        !(row.rank_best <= row.rank && row.rank <= row.rank_worst)) {
+      throw new Error(`Price or rank falls outside its sensitivity bounds at ${row.slug}`);
+    }
+  }
+  for (const [index, variant] of radar.model.alternatives.entries()) {
+    const rankings = board.map(row => row.ranksByModel[index]!);
+    if (rankings.some(row => row.label !== variant.label) ||
+        new Set(rankings.map(row => row.rank)).size !== board.length) {
+      throw new Error(`Alternative ranks fail to reconcile for ${variant.label}`);
+    }
+    rankings.sort((a, b) => a.rank - b.rank);
+    if (rankings.some((row, i) => row.rank !== i + 1 || (i > 0 && row.estimate > rankings[i - 1]!.estimate))) {
+      throw new Error(`Alternative value order is incorrect for ${variant.label}`);
+    }
+  }
   for (const slug of watchlist) {
     if (!seen.has(slug)) {
       throw new Error(`Missing watchlist protocol: ${slug}`);
