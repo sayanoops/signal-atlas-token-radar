@@ -8,6 +8,10 @@ An offline research dashboard for the sealed DefiLlama protocol snapshot. It cov
 
 The value model blends each category's median traded market-cap-to-TVL ratio with the snapshot's global median. It shrinks small peer samples toward the global value, then adjusts for seven-day TVL change and observed age. Its inputs, peer counts, confidence label and result are visible in each detail view. “No token recorded” describes this snapshot, not a prediction of launch or rewards.
 
+Each farm plan is generated from the protocol category and first listed chain, with five steps covering verification, category-specific interaction, a follow-up, and a review of token rights. The snapshot does not contain app links, eligibility rules, fee schedules or tokenholder rights, so plans ask readers to verify them in official sources before taking action.
+
+Research basis: [DefiLlama defines TVL as deposited assets](https://docs.llama.fi/analysts/data-definitions) and [separately tracks governance, economic and ownership rights](https://docs.llama.fi/list-your-project/token-rights). TVL alone is therefore an imperfect token valuation proxy; the model presents a conditional estimate and shows its peer count.
+
 ## Run it
 
 ```sh

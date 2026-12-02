@@ -35,23 +35,49 @@ export function peerModel(snapshot:Snapshot) {
   return {global,byCategory};
 }
 function steps(p:Protocol,age:number|null):string[] {
-  const chain=p.chains[0]||'the protocol’s supported chain';
+  const chain=p.chains[0]||'a supported chain';
+  const name=p.name;
   const cat=(p.category||'').toLowerCase();
-  let action:string;
-  if(/lend|cdp|collateral/.test(cat)) action=`If ${p.name}'s official app supports it, make one small supply position on ${chain}; record the deposit and any borrow separately.`;
-  else if(/dex|liquidity/.test(cat)) action=`If ${p.name}'s official app supports swaps, make a small swap on ${chain}; compare the quoted slippage and fee before signing.`;
-  else if(/curator|allocator|yield|basis|vault/.test(cat)) action=`If ${p.name} offers an eligible vault on ${chain}, test a small deposit and keep the share or receipt token visible in the app.`;
-  else if(/restak|staking|pool/.test(cat)) action=`If ${p.name} accepts staking on ${chain}, test a small delegation and record any lockup or withdrawal delay.`;
-  else if(/rwa/.test(cat)) action=`Check ${p.name}'s official eligibility and redemption terms first; only if permitted, try a small position on ${chain}.`;
-  else if(/derivative|perpetual/.test(cat)) action=`If ${p.name} has a supported test or low-risk market on ${chain}, record one small interaction and its fees; avoid leverage you cannot cover.`;
-  else if(/payment|chain/.test(cat)) action=`If ${p.name} has an official wallet or app on ${chain}, make one small supported transaction and save its explorer receipt.`;
-  else action=`Check ${p.name}'s official app on ${chain} for a supported low-value action; record the receipt rather than assuming an airdrop.`;
+  let playbook:[string,string,string];
+  if(/lend|cdp|collateral/.test(cat)) playbook=[
+    `Inspect ${name}'s supported markets on ${chain}, collateral factors and withdrawal queue before any supply. Cost: $0; time: 10 minutes.`,
+    `If the official app supports it, supply a small stable-asset position and save the deposit receipt; do not borrow merely to create activity. Cost: chosen deposit plus quoted gas; time: 15 minutes.`,
+    `Check the position and earned interest after seven days, then test the normal withdrawal path with a small amount. Cost: quoted withdrawal fee; time: 10 minutes.`
+  ];
+  else if(/dex|liquidity/.test(cat)) playbook=[
+    `Inspect ${name}'s markets on ${chain}; compare route depth, slippage and fees before deciding whether an interaction is sensible. Cost: $0; time: 10 minutes.`,
+    `If supported, make one small spot swap with a tight slippage limit and save its transaction hash; avoid wash volume. Cost: chosen swap amount plus displayed fees; time: 10 minutes.`,
+    `If an eligible liquidity pool exists, review impermanent-loss exposure before a small deposit and withdrawal test. Cost: chosen liquidity plus gas; time: 20 minutes.`
+  ];
+  else if(/curator|allocator|yield|basis|vault/.test(cat)) playbook=[
+    `Inspect ${name}'s vault mandate on ${chain}, its underlying protocols, withdrawal terms and whether deposits are open. Cost: $0; time: 15 minutes.`,
+    `Only if the official vault is eligible, test a small deposit and record share-token balance and vault address. Cost: chosen deposit plus quoted gas; time: 15 minutes.`,
+    `Compare share-token balance and redemption quote after one week; test a small withdrawal if permitted. Cost: quoted exit fee and gas; time: 10 minutes.`
+  ];
+  else if(/rwa/.test(cat)) playbook=[
+    `Read ${name}'s eligibility, jurisdiction, identity and redemption requirements before connecting a wallet. Cost: $0; time: 15 minutes.`,
+    `If eligible and the official app permits it, test a minimum-size position on ${chain}; save the terms accepted and transaction hash. Cost: published minimum plus fees; time: 20 minutes.`,
+    `Check the redemption calendar and any lockup rather than assuming assets can leave immediately. Cost: $0 to review; time: 10 minutes.`
+  ];
+  else if(/restak|staking|pool/.test(cat)) playbook=[
+    `Read ${name}'s validator or operator risks, unbonding period and supported asset on ${chain}. Cost: $0; time: 10 minutes.`,
+    `If supported, stake a small amount through the official interface and keep the delegation or receipt record. Cost: chosen stake plus quoted gas; time: 15 minutes.`,
+    `Check reward accrual and the unstake path after a week; note when funds can actually be withdrawn. Cost: quoted unstake fee; time: 10 minutes.`
+  ];
+  else if(/derivative|perpetual/.test(cat)) playbook=[
+    `Inspect ${name}'s margin, funding, liquidation and close-out rules on ${chain}; skip an interaction if risk is unclear. Cost: $0; time: 15 minutes.`,
+    `If a test environment exists, use it first; otherwise avoid leverage and record only a low-value supported action. Cost: test funds or chosen margin plus fees; time: 15 minutes.`,
+    `Close the test position, verify remaining margin and save the close-out receipt. Cost: spread and trading fees; time: 10 minutes.`
+  ];
+  else playbook=[
+    `Inspect ${name}'s actual supported actions on ${chain} and its published participation terms before assuming any action qualifies. Cost: $0; time: 10 minutes.`,
+    `If a low-value transaction is supported, execute one through the official interface and save its explorer receipt. Cost: chosen test amount plus displayed fees; time: 15 minutes.`,
+    `Revisit the app after seven days to check whether the action recorded and whether an exit or reversal is available. Cost: $0 to check; time: 5 minutes.`
+  ];
   return [
-    `Find ${p.name}'s official site from a trusted source, verify the chain and wallet permissions, and read any points or eligibility terms. Cost: $0; time: 10–15 minutes.`,
-    `Set a personal test budget before interacting with ${p.name}; check live gas and protocol fees in the wallet preview. Cost: budget plus network fees, which vary; time: 5 minutes.`,
-    `${action} Cost: a user-chosen small test amount plus quoted fees; time: about 15 minutes.`,
-    `Save the transaction hash, deposit date, chain and any receipt in a local log; revisit the official app once a week for ${age!==null && age<180?'six':'four'} weeks. Cost: $0 to check, plus any optional action fees; time: 5 minutes weekly.`,
-    `Review withdrawal, lockup and smart-contract risk before adding capital or exiting. Do not treat a token launch or reward as confirmed. Cost: $0 to review; time: 10 minutes.`
+    `Verify ${name}'s official domain from a trusted source, the correct ${chain} network, wallet permissions and any points rules. Cost: $0; time: 10 minutes.`,
+    ...playbook,
+    `Log the wallet, dates and transaction hashes; review the official app weekly for ${age!==null&&age<180?'six':'four'} weeks. Check token-holder rights, revenue capture and exit risk before adding capital; the snapshot contains none of these. Cost: $0 to review; time: 10 minutes weekly.`
   ];
 }
 export function buildRadar(snapshot:Snapshot):{board:BoardRow[];radar:RadarData} {
